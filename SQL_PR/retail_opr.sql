@@ -1,11 +1,12 @@
 create database customer_order;
 use customer_order;
+-- Import your customer CSV as the table customer_data (Table Data Import Wizard), then run this script.
 select * from customer_data;
 
 ALTER TABLE customer_data
 CHANGE COLUMN `ï»¿Customer ID` Customer_ID INT;
 ALTER TABLE customer_data
-CHANGE COLUMN `Review Rating` Review_Rating decimal(2,2);
+CHANGE COLUMN `Review Rating` Review_Rating decimal(3,2);
 ALTER TABLE customer_data
 CHANGE COLUMN `Purchase Amount (USD)` Purchase_Amount int;
 ALTER TABLE customer_data
@@ -27,11 +28,11 @@ select * from customer_data;
 -- Display customer id ,Gender and purchase amount --
 select Customer_Id,Gender,Purchase_Amount from customer_data;
 
--- Display all frmale customers --
-select Gender from customer_data where Gender="Female";
+-- Display all female customers --
+select * from customer_data where Gender='Female';
 
 -- Display all male customers --
-select Gender from customer_data where Gender="Male";
+select * from customer_data where Gender='Male';
 
 -- Find customers whose purchase amount is greater than 100 USD --
 select Customer_ID,Purchase_Amount from customer_data where Purchase_Amount>100;
@@ -82,9 +83,9 @@ select min(Purchase_Amount) as Lowest_purchase_amt from customer_data;
 select count(Customer_ID) from customer_data;
 
 -- Find the total purchase amount by gender --
-select Gender ,count(Purchase_Amount) as Total_purchase_amt from customer_data group by Gender;
+select Gender, sum(Purchase_Amount) as Total_purchase_amt from customer_data group by Gender;
 
--- Find the average purchase amount bt season -- 
+-- Find the average purchase amount by season -- 
 select Season, avg(Purchase_Amount) as Average_purchase_amt from customer_data group by Season;
 
 -- Count customers by gender --
@@ -156,16 +157,16 @@ select Location, sum(Purchase_Amount) as Total_purchase_amt from customer_data
 group by Location  order by Total_purchase_amt desc limit 1;
 
 -- which payment method is used the most --
-select Payment_method,count(*)as payment_method from customer_data 
-group by Payment_method order by payment_method desc limit 1;
+select Payment_method,count(*) as Times_used from customer_data 
+group by Payment_method order by Times_used desc limit 1;
 
 -- Which season generated the highest sales --
-select Season,count(*) as Highest_sale from customer_data 
-group by Season order by Highest_sale desc limit 1;
+select Season, sum(Purchase_Amount) as Total_sales from customer_data 
+group by Season order by Total_sales desc limit 1;
 
 -- Which gender spends more on average? --
-select Gender,count(*) as avg_gender from customer_data 
-group by Gender order by avg_gender desc limit 1;
+select Gender, avg(Purchase_Amount) as Avg_spend from customer_data 
+group by Gender order by Avg_spend desc limit 1;
 
 -- Find the average purchase amount for each payment method.--
 select Payment_method,avg(Purchase_Amount) as Avg_purchase_amt from customer_data 
